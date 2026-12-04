@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060608">
+<title>لوحة كافيه ذهب</title>
+<style>
+:root {
+  --ink: #060608; --panel: #121016; --panel2: #1a171f; --gold: #d4af37; --gold-hi: #f4e2a0;
+  --text: #f1ead8; --muted: #a79d84; --line: rgba(212,175,55,.3); --ok: #6fcf97; --bad: #eb5757;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.6 "Segoe UI", Tahoma, system-ui, sans-serif;
+  padding: max(12px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); }
+.wrap { max-width: 720px; margin: 0 auto; }
+h1 { font-size: 1.35rem; margin: 0; color: var(--gold-hi); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+input, select { width: 100%; background: #0c0a0f; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .7rem; min-height: 44px; }
+input:focus, select:focus, button:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 1px; }
+.btn { min-height: 44px; padding: .5rem 1rem; border-radius: 10px; border: 1px solid var(--gold); background: linear-gradient(180deg, #f1d777, #c49a2c); color: #1b1404; font-weight: 700; }
+.btn.ghost { background: transparent; color: var(--gold-hi); border-color: var(--line); font-weight: 500; }
+.btn.danger { background: transparent; color: var(--bad); border-color: rgba(235,87,87,.5); font-weight: 500; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.bar .links { display: flex; gap: 8px; flex-wrap: wrap; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.login { max-width: 420px; margin: 12vh auto 0; display: grid; gap: 12px; }
+.login label { display: grid; gap: 6px; color: var(--muted); font-size: .9rem; }
+.msg { min-height: 1.4em; font-size: .92rem; color: var(--muted); }
+.msg.err { color: var(--bad); } .msg.ok { color: var(--ok); }
+details.cat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+details.cat > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; color: var(--gold-hi); font-size: 1.05rem; }
+details.cat > summary::-webkit-details-marker { display: none; }
+details.cat > summary small { color: var(--muted); font-weight: 400; }
+.items { padding: 4px 12px 12px; display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: 64px 1fr; gap: 10px; background: var(--panel2); border: 1px solid rgba(212,175,55,.14); border-radius: 12px; padding: 10px; }
+.row.off { opacity: .55; }
+.thumb { width: 64px; height: 64px; border-radius: 10px; border: 1px dashed var(--line); background: #0c0a0f; display: grid; place-items: center; overflow: hidden; padding: 0; color: var(--muted); font-size: .75rem; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fields { display: grid; gap: 8px; min-width: 0; }
+.fields .two { display: grid; grid-template-columns: 1fr 120px; gap: 8px; }
+.tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tog { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; min-height: 44px; cursor: pointer; }
+.tog input { width: 22px; height: 22px; min-height: 0; accent-color: var(--gold); }
+.small-btn { min-height: 36px; padding: .2rem .7rem; font-size: .85rem; }
+.state { font-size: .82rem; color: var(--muted); min-width: 5em; }
+.state.ok { color: var(--ok); } .state.err { color: var(--bad); }
+.add { display: grid; grid-template-columns: 1fr 110px auto; gap: 8px; padding: 6px 12px 14px; align-items: center; }
+.newcat { margin-top: 16px; display: grid; gap: 10px; }
+.newcat .g3 { display: grid; grid-template-columns: 1fr 1fr 110px; gap: 8px; }
+.hint { color: var(--muted); font-size: .88rem; margin: 6px 0 0; }
+@media (max-width: 480px) { .add { grid-template-columns: 1fr 100px; } .add .btn { grid-column: 1 / -1; } .newcat .g3 { grid-template-columns: 1fr 100px; } .newcat .g3 input:first-child { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login-view" class="card login" hidden>
+    <h1>لوحة كافيه ذهب</h1>
+    <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" inputmode="email" dir="ltr"></label>
+    <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" dir="ltr"></label>
+    <button id="login-btn" class="btn" type="button">تسجيل الدخول</button>
+    <div id="login-msg" class="msg" role="status"></div>
+  </div>
+
+  <div id="admin-view" hidden>
+    <div class="bar">
+      <h1>تعديل المنيو</h1>
+      <div class="links">
+        <a class="btn ghost" href="./" style="display:inline-grid;place-items:center;text-decoration:none">عرض المنيو</a>
+        <button id="logout-btn" class="btn ghost" type="button">خروج</button>
+      </div>
+    </div>
+    <div id="top-msg" class="msg" role="status"></div>
+    <div id="cats"></div>
+
+    <div class="card newcat">
+      <strong style="color:var(--gold-hi)">قسم جديد</strong>
+      <div class="g3">
+        <input id="nc-cat" placeholder="اسم القسم">
+        <input id="nc-name" placeholder="أول صنف">
+        <input id="nc-price" placeholder="السعر" inputmode="numeric">
+      </div>
+      <button id="nc-add" class="btn" type="button">إضافة القسم</button>
+    </div>
+    <p class="hint">التعديلات تنحفظ مباشرة. بعد التعديل افتح المنيو وأعد تحميل الصفحة وتشوف التغيير.</p>
+  </div>
+</div>
+
+<script>
+// ضع هنا رابط مشروع Supabase والمفتاح العام (anon / publishable)
+const SUPABASE_URL = 'https://wxfzltrrxussfthxkbbl.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_pzUXVzEKpnBp8mGtBPjOBw_Udm-4fKB';
+const BUCKET = 'menu-photos';
+const SESSION_KEY = 'dahab_admin_session';
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var session = null;
+  var items = [];
+
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'class') el.className = attrs[k];
+      else if (k === 'text') el.textContent = attrs[k];
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), attrs[k]);
+      else el.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) el.appendChild(c); });
+    return el;
+  }
+  function say(el, text, kind) { el.textContent = text || ''; el.className = (el.className.split(' ')[0]) + (kind ? ' ' + kind : ''); }
+
+  // ---------- auth ----------
+  function saveSession(s) { session = s; try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {} }
+  function clearSession() { session = null; try { localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+  function loadSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { return null; } }
+  function toSession(j) { return { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000 - 60000 }; }
+
+  async function signIn(email, password) {
+    var r = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: password }) });
+    if (!r.ok) throw new Error('bad login');
+    saveSession(toSession(await r.json()));
+  }
+  async function refresh() {
+    if (!session || !session.refresh_token) throw new Error('no session');
+    var r = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: session.refresh_token }) });
+    if (!r.ok) { clearSession(); throw new Error('expired'); }
+    saveSession(toSession(await r.json()));
+  }
+  async function api(path, opts) {
+    opts = opts || {};
+    if (session && session.expires_at < Date.now()) await refresh();
+    function go() {
+      var headers = Object.assign({ apikey: SUPABASE_KEY, Authorization: 'Bearer ' + session.access_token }, opts.headers || {});
+      return fetch(SUPABASE_URL + path, { method: opts.method || 'GET', headers: headers, body: opts.body });
+    }
+    var r = await go();
+    if (r.status === 401) { await refresh(); r = await go(); }
+    return r;
+  }
+  function jsonOpts(method, obj, prefer) {
+    return { method: method, headers: { 'Content-Type': 'application/json', Prefer: prefer || 'return=minimal' }, body: JSON.stringify(obj) };
+  }
+
+  // ---------- data ----------
+  async function loadItems() {
+    var r = await api('/rest/v1/menu_items?select=*&order=category_sort.asc,sort.asc,id.asc');
+    if (!r.ok) throw new Error('load ' + r.status);
+    items = await r.json();
+  }
+  function parsePrice(v) {
+    var s = String(v || '').replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^\d]/g, '');
+    return s === '' ? null : parseInt(s, 10);
+  }
+  async function patch(id, fields, stateEl) {
+    say(stateEl, 'يحفظ...');
+    try {
+      var r = await api('/rest/v1/menu_items?id=eq.' + encodeURIComponent(id), jsonOpts('PATCH', fields));
+      if (!r.ok) throw new Error(r.status);
+      var it = items.find(function (x) { return x.id === id; });
+      if (it) Object.assign(it, fields);
+      say(stateEl, 'تم الحفظ ✓', 'ok');
+      return true;
+    } catch (e) { say(stateEl, 'ما انحفظ، جرب مرة ثانية', 'err'); return false; }
+  }
+
+  // ---------- photo ----------
+  function resizeToJpeg(file, maxSide) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var w = img.naturalWidth, hgt = img.naturalHeight, k = Math.min(1, maxSide / Math.max(w, hgt));
+        var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(hgt * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error('blob')); }, 'image/jpeg', 0.82);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('img')); };
+      img.src = url;
+    });
+  }
+  async function uploadPhoto(it, file, stateEl, thumb) {
+    say(stateEl, 'يرفع الصورة...');
+    try {
+      var blob = await resizeToJpeg(file, 1000);
+      var path = 'items/' + it.id + '-' + Date.now() + '.jpg';
+      var r = await api('/storage/v1/object/' + BUCKET + '/' + path, { method: 'POST', headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }, body: blob });
+      if (!r.ok) throw new Error('upload ' + r.status);
+      var pub = SUPABASE_URL + '/storage/v1/object/public/' + BUCKET + '/' + path;
+      if (await patch(it.id, { photo: pub }, stateEl)) setThumb(thumb, pub);
+    } catch (e) { say(stateEl, 'فشل رفع الصورة', 'err'); }
+  }
+  function setThumb(btn, url) {
+    btn.textContent = '';
+    if (url) { var im = h('img', { alt: '', src: url }); btn.appendChild(im); } else { btn.textContent = '+ صورة'; }
+  }
+
+  // ---------- render ----------
+  function itemRow(it) {
+    var state = h('span', { class: 'state' });
+    var thumb = h('button', { class: 'thumb', type: 'button', 'aria-label': 'تغيير الصورة' });
+    setThumb(thumb, it.photo);
+    var file = h('input', { type: 'file', accept: 'image/*', hidden: '', 'data-role': 'file' });
+    thumb.addEventListener('click', function () { file.click(); });
+    file.addEventListener('change', function () { if (file.files && file.files[0]) uploadPhoto(it, file.files[0], state, thumb); file.value = ''; });
+
+    var name = h('input', { value: it.name, 'aria-label': 'اسم الصنف', 'data-role': 'name' });
+    name.addEventListener('change', function () {
+      var v = name.value.trim();
+      if (!v) { name.value = it.name; return; }
+      patch(it.id, { name: v }, state);
+    });
+    var price = h('input', { value: String(it.price), inputmode: 'numeric', 'aria-label': 'السعر', 'data-role': 'price', dir: 'ltr' });
+    price.addEventListener('change', function () {
+      var p = parsePrice(price.value);
+      if (p === null) { price.value = String(it.price); return; }
+      price.value = String(p);
+      patch(it.id, { price: p }, state);
+    });
+    var row = h('div', { class: 'row' + (it.available ? '' : ' off') });
+    var cb = h('input', { type: 'checkbox', 'data-role': 'avail' });
+    cb.checked = !!it.available;
+    cb.addEventListener('change', async function () {
+      var ok = await patch(it.id, { available: cb.checked }, state);
+      if (ok) row.classList.toggle('off', !cb.checked); else cb.checked = !cb.checked;
+    });
+    var del = h('button', { class: 'btn danger small-btn', type: 'button', text: 'حذف' });
+    var armed = false;
+    del.addEventListener('click', async function () {
+      if (!armed) { armed = true; del.textContent = 'اضغط مرة ثانية للتأكيد'; setTimeout(function () { armed = false; del.textContent = 'حذف'; }, 3500); return; }
+      say(state, 'يحذف...');
+      var r = await api('/rest/v1/menu_items?id=eq.' + encodeURIComponent(it.id), { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+      if (r.ok) { items = items.filter(function (x) { return x.id !== it.id; }); render(); } else say(state, 'ما انحذف', 'err');
+    });
+    var tools = h('div', { class: 'tools' }, [h('label', { class: 'tog' }, [cb, h('span', { text: 'متوفر' })]), state, del]);
+    var fields = h('div', { class: 'fields' }, [h('div', { class: 'two' }, [name, price]), tools]);
+    row.appendChild(h('div', {}, [thumb, file]));
+    row.appendChild(fields);
+    return row;
+  }
+
+  function categories() {
+    var order = [], map = {};
+    items.forEach(function (it) {
+      if (!map[it.category]) { map[it.category] = { title: it.category, sort: it.category_sort, list: [] }; order.push(map[it.category]); }
+      map[it.category].list.push(it);
+    });
+    return order;
+  }
+
+  var openCats = {};
+  function render() {
+    var root = $('cats'); root.textContent = '';
+    categories().forEach(function (c) {
+      var d = h('details', { class: 'cat' });
+      if (openCats[c.title]) d.open = true;
+      d.addEventListener('toggle', function () { openCats[c.title] = d.open; });
+      d.appendChild(h('summary', {}, [h('span', { text: c.title }), h('small', { text: c.list.length + ' صنف' })]));
+      var box = h('div', { class: 'items' });
+      c.list.forEach(function (it) { box.appendChild(itemRow(it)); });
+      d.appendChild(box);
+      var an = h('input', { placeholder: 'صنف جديد', 'aria-label': 'اسم صنف جديد', 'data-role': 'add-name' });
+      var ap = h('input', { placeholder: 'السعر', inputmode: 'numeric', 'aria-label': 'سعر الصنف الجديد', 'data-role': 'add-price', dir: 'ltr' });
+      var ab = h('button', { class: 'btn', type: 'button', text: 'إضافة', 'data-role': 'add-btn' });
+      ab.addEventListener('click', function () { addItem(c.title, c.sort, c.list, an, ap, ab); });
+      d.appendChild(h('div', { class: 'add' }, [an, ap, ab]));
+      root.appendChild(d);
+    });
+  }
+
+  async function addItem(category, catSort, list, nameEl, priceEl, btn) {
+    var name = nameEl.value.trim(), price = parsePrice(priceEl.value);
+    if (!name || price === null) { say($('top-msg'), 'اكتب اسم الصنف وسعره', 'err'); return; }
+    var maxSort = list.reduce(function (m, x) { return Math.max(m, x.sort || 0); }, 0);
+    btn.disabled = true;
+    try {
+      var r = await api('/rest/v1/menu_items', jsonOpts('POST', [{ category: category, category_sort: catSort, name: name, price: price, sort: maxSort + 10, available: true }], 'return=representation'));
+      if (!r.ok) throw new Error(r.status);
+      var created = await r.json();
+      items = items.concat(created);
+      openCats[category] = true;
+      say($('top-msg'), 'تمت الإضافة ✓', 'ok');
+      render();
+    } catch (e) { say($('top-msg'), 'ما انضاف الصنف', 'err'); }
+    btn.disabled = false;
+  }
+
+  async function addCategory() {
+    var cat = $('nc-cat').value.trim(), name = $('nc-name').value.trim(), price = parsePrice($('nc-price').value);
+    if (!cat || !name || price === null) { say($('top-msg'), 'اكتب اسم القسم والصنف والسعر', 'err'); return; }
+    var existing = categories().find(function (c) { return c.title === cat; });
+    var maxCat = items.reduce(function (m, x) { return Math.max(m, x.category_sort || 0); }, 0);
+    var catSort = existing ? existing.sort : maxCat + 10;
+    var maxSort = existing ? existing.list.reduce(function (m, x) { return Math.max(m, x.sort || 0); }, 0) : 0;
+    try {
+      var r = await api('/rest/v1/menu_items', jsonOpts('POST', [{ category: cat, category_sort: catSort, name: name, price: price, sort: maxSort + 10, available: true }], 'return=representation'));
+      if (!r.ok) throw new Error(r.status);
+      items = items.concat(await r.json());
+      openCats[cat] = true;
+      $('nc-cat').value = ''; $('nc-name').value = ''; $('nc-price').value = '';
+      say($('top-msg'), 'تمت الإضافة ✓', 'ok');
+      render();
+    } catch (e) { say($('top-msg'), 'ما انضاف القسم', 'err'); }
+  }
+
+  // ---------- views ----------
+  async function showAdmin() {
+    $('login-view').hidden = true; $('admin-view').hidden = false;
+    say($('top-msg'), 'يحمّل الأصناف...');
+    try { await loadItems(); say($('top-msg'), ''); render(); }
+    catch (e) { clearSession(); showLogin('انتهت الجلسة، سجّل الدخول من جديد'); }
+  }
+  function showLogin(msg) {
+    $('admin-view').hidden = true; $('login-view').hidden = false;
+    say($('login-msg'), msg || '', msg ? 'err' : '');
+  }
+
+  $('login-btn').addEventListener('click', async function () {
+    var b = $('login-btn'); b.disabled = true; say($('login-msg'), 'يدخل...');
+    try { await signIn($('email').value.trim(), $('password').value); $('password').value = ''; await showAdmin(); }
+    catch (e) { say($('login-msg'), 'البريد أو كلمة المرور غير صحيحة', 'err'); }
+    b.disabled = false;
+  });
+  $('password').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('login-btn').click(); });
+  $('logout-btn').addEventListener('click', function () { clearSession(); items = []; showLogin(''); });
+  $('nc-add').addEventListener('click', addCategory);
+
+  if (!SUPABASE_URL || !SUPABASE_KEY) { showLogin('اللوحة غير مربوطة بعد'); $('login-btn').disabled = true; return; }
+  session = loadSession();
+  if (session) showAdmin(); else showLogin('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060608">
+<meta name="description" content="منيو كافيه ذهب: المشروبات والحلويات والأراكيل مع الأسعار.">
+
+    
+    <!-- Google Fonts: Readex Pro & Tajawal for Modern Luxury Arabic + Cinzel for English Branding -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Readex+Pro:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+    <!-- Tailwind Custom Configuration: Strict Royal Black, Metallic Gold & Pure White Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: {
+                            bg: '#08080A',       // Deepest Royal Black
+                            surface: '#111114',  // Elevated Dark Surface
+                            card: '#16161A',     // Item Card Surface
+                            border: '#27272A'    // Subtle Charcoal Border
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',  // Classic Metallic Gold
+                            light: '#F5DC84',    // Champagne Gold Highlight
+                            dark: '#9E7618',     // Rich Antique Gold
+                            muted: 'rgba(212, 175, 55, 0.14)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Readex Pro', 'Tajawal', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        display: ['Readex Pro', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* artifact page: dark ground, safe areas */
+        :root { color-scheme: dark; }
+        body { background: #060608; color: #fff; padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px)); }
+        body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 45; background: #060608; }
+        #category-nav-wrapper { top: env(safe-area-inset-top, 0px); }
+        #floating-basket-bar { bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+        #app-root { min-height: 100vh; }
+        /* Base Styling & Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Readex Pro', 'Tajawal', sans-serif;
+            background-color: #060608;
+            color: #FFFFFF;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Luxury Velvet Royal Header Background with Warm Golden Spotlight */
+        .bg-royal-header {
+            background-color: #060608;
+            background-image: 
+                radial-gradient(ellipse 65% 58% at 50% 34%, rgba(212, 175, 55, 0.24) 0%, rgba(180, 134, 24, 0.08) 45%, transparent 78%),
+                radial-gradient(circle at 15% 15%, rgba(245, 220, 132, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 48%),
+                linear-gradient(180deg, #090807 0%, #060608 100%);
+        }
+
+        /* Subtle Micro-Dot Texture for Body */
+        .bg-royal-dots {
+            background-color: #060608;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Metallic Gold Text Gradient */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FFF3C4 0%, #E8C55B 38%, #D4AF37 72%, #A37B1A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Metallic Gold Button Gradient */
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #F0D06B 0%, #D4AF37 55%, #AA821C 100%);
+        }
+
+        /* Hide Scrollbar for Horizontal Category Strip */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Gentle Steam Float Animation */
+        @keyframes steamRise {
+            0%, 100% { transform: translateY(0px); opacity: 0.65; }
+            50% { transform: translateY(-2.5px); opacity: 1; }
+        }
+        .animate-steam {
+            animation: steamRise 3s ease-in-out infinite;
+        }
+
+        /* Flowing Golden Silk Wave Drift */
+        @keyframes silkDrift {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-6px) scale(1.02); }
+        }
+        .animate-silk {
+            animation: silkDrift 9s ease-in-out infinite;
+        }
+
+        /* Floating Golden Bokeh & Dust Twinkle */
+        @keyframes goldTwinkle {
+            0%, 100% { opacity: 0.2; transform: translateY(0px) scale(0.9); }
+            50% { opacity: 0.9; transform: translateY(-8px) scale(1.15); }
+        }
+        .gold-particle {
+            animation: goldTwinkle var(--dur, 4.5s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        /* Subtle Metallic Shimmer Sweep on Hero Card */
+        @keyframes borderShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .gold-shimmer-line {
+            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.35) 30%, #FFF2B8 50%, rgba(212, 175, 55, 0.35) 70%, transparent 100%);
+            background-size: 200% 100%;
+            animation: borderShimmer 5.5s linear infinite;
+        }
+
+        /* Modal & Bar Animations */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.93); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-in {
+            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body>
+<div id="app-root" dir="rtl" lang="ar">
+
+    <!-- ==================== LUXURY ROYAL HEADER ==================== -->
+    <header class="bg-royal-header relative overflow-hidden border-b border-gold/30 shadow-[0_18px_48px_rgba(0,0,0,0.95)]">
+        <!-- Top Animated Metallic Gold Shimmer Trim -->
+        <div class="h-[2.5px] w-full gold-shimmer-line"></div>
+
+        <!-- Artistic Flowing Golden Silk Waves & Smoke Curves Backdrop -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+            <svg class="w-full h-full animate-silk opacity-90" viewBox="0 0 1200 420" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="silkWave1" x1="0%" y1="30%" x2="100%" y2="70%">
+                        <stop offset="0%" stop-color="#D4AF37" stop-opacity="0"/>
+                        <stop offset="28%" stop-color="#F5DC84" stop-opacity="0.22"/>
+                        <stop offset="52%" stop-color="#D4AF37" stop-opacity="0.34"/>
+                        <stop offset="78%" stop-color="#FFF0B3" stop-opacity="0.16"/>
+                        <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="silkWave2" x1="100%" y1="20%" x2="0%" y2="80%">
+                        <stop offset="0%" stop-color="#9E7618" stop-opacity="0"/>
+                        <stop offset="35%" stop-color="#D4AF37" stop-opacity="0.25"/>
+                        <stop offset="65%" stop-color="#F5DC84" stop-opacity="0.18"/>
+                        <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="silkRibbonFill" x1="50%" y1="0%" x2="50%" y2="100%">
+                        <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.09"/>
+                        <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Soft Translucent Golden Silk Veil -->
+                <path d="M-80 230 C 210 95, 420 335, 660 195 C 890 65, 1060 265, 1280 140 L 1280 420 L -80 420 Z" fill="url(#silkRibbonFill)"/>
+                
+                <!-- Delicate Flowing Gold Silk Threads -->
+                <path d="M-60 220 C 220 85, 430 325, 670 185 C 900 55, 1070 255, 1260 130" stroke="url(#silkWave1)" stroke-width="2"/>
+                <path d="M-60 245 C 240 115, 450 345, 690 205 C 920 75, 1090 275, 1260 155" stroke="url(#silkWave2)" stroke-width="1.3"/>
+                <path d="M-40 165 C 260 295, 510 65, 790 215 C 990 320, 1120 145, 1250 195" stroke="url(#silkWave1)" stroke-width="1.6"/>
+                <path d="M-40 185 C 280 315, 530 85, 810 235 C 1010 340, 1140 165, 1250 215" stroke="url(#silkWave2)" stroke-width="0.9"/>
+            </svg>
+
+            <!-- Floating Golden Dust & Warm Bokeh Particles -->
+            <span class="gold-particle absolute top-8 right-[14%] w-1.5 h-1.5 rounded-full bg-gold-light shadow-[0_0_8px_#F5DC84]" style="--dur: 4.2s; --delay: 0.2s;"></span>
+            <span class="gold-particle absolute top-16 right-[26%] w-1 h-1 rounded-full bg-gold shadow-[0_0_6px_#D4AF37]" style="--dur: 5.1s; --delay: 1.1s;"></span>
+            <span class="gold-particle absolute top-10 left-[16%] w-1.5 h-1.5 rounded-full bg-gold-light shadow-[0_0_10px_#F5DC84]" style="--dur: 4.8s; --delay: 0.6s;"></span>
+            <span class="gold-particle absolute top-24 left-[28%] w-1 h-1 rounded-full bg-white shadow-[0_0_6px_#FFF0B3]" style="--dur: 3.9s; --delay: 1.7s;"></span>
+            <span class="gold-particle absolute top-32 right-[19%] w-2 h-2 rounded-full bg-gold/60 blur-[1px]" style="--dur: 6s; --delay: 0.9s;"></span>
+            <span class="gold-particle absolute top-36 left-[21%] w-2 h-2 rounded-full bg-gold-light/55 blur-[1px]" style="--dur: 5.6s; --delay: 2.1s;"></span>
+            <span class="gold-particle absolute top-12 right-[42%] w-1 h-1 rounded-full bg-gold-light" style="--dur: 4.4s; --delay: 1.4s;"></span>
+            <span class="gold-particle absolute top-28 left-[40%] w-1 h-1 rounded-full bg-gold" style="--dur: 5.3s; --delay: 0.4s;"></span>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-7 pb-6 relative z-10">
+            <!-- Soft-Edged Modern Royal Brand Card -->
+            <div class="max-w-xl mx-auto rounded-3xl bg-gradient-to-b from-white/[0.04] via-black/45 to-black/75 backdrop-blur-md border border-gold/35 px-5 py-6 sm:px-8 sm:py-7 shadow-[0_12px_36px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,240,179,0.18)] relative overflow-hidden">
+                <!-- Subtle Top Inner Gold Sheen -->
+                <div class="absolute top-0 inset-x-10 h-[1px] gold-shimmer-line"></div>
+
+                <!-- Centered Royal Brand Identity -->
+                <div class="flex flex-col items-center text-center">
+                    
+                    <!-- Royal Circular Medallion with Double Gold Ring & Soft Glow -->
+                    <div id="brand-logo-trigger" title="كافيه ذهب" class="relative mb-4 flex items-center justify-center select-none">
+                        <!-- Ambient Warm Gold Halo -->
+                        <div class="absolute -inset-3 rounded-full bg-gold/25 blur-xl pointer-events-none"></div>
+                        
+                        <!-- Outer Ring -->
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-[#1F1B12] to-[#09090B] border-2 border-gold/80 p-1.5 shadow-[0_0_32px_rgba(212,175,55,0.34)] relative flex items-center justify-center">
+                            <!-- Inner Fine Ring -->
+                            <div class="w-full h-full rounded-full border border-gold/40 flex items-center justify-center bg-[#08080A]/80">
+                                <!-- Bespoke Royal Crown + Luxury Coffee Cup + Steam SVG -->
+                                <svg class="w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="dahabGoldGrad" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#FFF0B3"/>
+                                            <stop offset="45%" stop-color="#E5C158"/>
+                                            <stop offset="100%" stop-color="#AA821C"/>
+                                        </linearGradient>
+                                    </defs>
+                                    
+                                    <!-- Gentle Rising Golden Steam -->
+                                    <g class="animate-steam" stroke="url(#dahabGoldGrad)" stroke-width="1.8" stroke-linecap="round">
+                                        <path d="M25 13C25 10.5 27 9.5 27 7"/>
+                                        <path d="M32 11.5C32 8.5 34 7.5 34 4.5"/>
+                                        <path d="M39 13C39 10.5 41 9.5 41 7"/>
+                                    </g>
+
+                                    <!-- Royal 3-Peak Crown -->
+                                    <path d="M19 26L22.5 17.5L28.5 22L32 15.5L35.5 22L41.5 17.5L45 26H19Z" 
+                                          fill="url(#dahabGoldGrad)" fill-opacity="0.22" 
+                                          stroke="url(#dahabGoldGrad)" stroke-width="2" stroke-linejoin="round"/>
+                                    <!-- Crown Jewels Dots -->
+                                    <circle cx="22.5" cy="15.5" r="1.3" fill="#FFF0B3"/>
+                                    <circle cx="32" cy="13.5" r="1.5" fill="#FFF0B3"/>
+                                    <circle cx="41.5" cy="15.5" r="1.3" fill="#FFF0B3"/>
+
+                                    <!-- Luxury Coffee Cup Body -->
+                                    <path d="M18 30H44V39C44 45.6274 38.6274 51 32 51H30C23.3726 51 18 45.6274 18 39V30Z" 
+                                          fill="url(#dahabGoldGrad)" fill-opacity="0.14" 
+                                          stroke="url(#dahabGoldGrad)" stroke-width="2.2" stroke-linejoin="round"/>
+                                    
+                                    <!-- Cup Rim Highlight -->
+                                    <line x1="17" y1="30" x2="45" y2="30" stroke="url(#dahabGoldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+
+                                    <!-- Elegant Cup Handle -->
+                                    <path d="M44 33.5H47.5C50.2614 33.5 52.5 35.7386 52.5 38.5C52.5 41.2614 50.2614 43.5 47.5 43.5H43.5" 
+                                          stroke="url(#dahabGoldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+
+                                    <!-- Saucer Base Line -->
+                                    <path d="M15 54.5C21 56 41 56 47 54.5" stroke="url(#dahabGoldGrad)" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brand Name in Bold Metallic Gold Arabic -->
+                    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-gold-gradient leading-tight drop-shadow-[0_3px_14px_rgba(212,175,55,0.28)]">
+                        كافيه ذهب
+                    </h1>
+
+                    <!-- Symmetrical Gold Ornamental Lines + Diamond Star + DAHAB CAFE -->
+                    <div class="flex items-center justify-center gap-3 w-full max-w-xs sm:max-w-sm mt-2.5">
+                        <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold/55 to-gold"></div>
+                        <span class="text-gold text-[10px]">◆</span>
+                        <span class="font-cinzel text-xs sm:text-sm font-bold tracking-[0.3em] text-gold-light uppercase">
+                            DAHAB CAFE
+                        </span>
+                        <span class="text-gold text-[10px]">◆</span>
+                        <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-gold/55 to-gold"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integrated Sleek Search Bar -->
+            <div class="mt-6 relative max-w-3xl mx-auto">
+                <input type="text" 
+                       id="search-input" 
+                       oninput="handleSearch(this.value)"
+                       placeholder="ابحث عن صنف... (نوتيلا، موهيتو، لاتيه، تفاحتين)" 
+                       class="w-full bg-royal-surface/95 text-white placeholder-white/40 text-sm sm:text-base font-normal rounded-2xl py-3.5 pr-11 pl-10 shadow-[0_6px_24px_rgba(0,0,0,0.75)] border border-gold/40 focus:border-gold focus:ring-1 focus:ring-gold/50 focus:outline-none transition-all">
+                <!-- Search Icon -->
+                <svg class="w-5 h-5 text-gold absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+                <!-- Clear Search Button -->
+                <button id="clear-search-btn" 
+                        onclick="clearSearch()" 
+                        class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/10 text-white hover:bg-gold hover:text-black flex items-center justify-center text-xs font-bold transition">
+                    ✕
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== STICKY CATEGORY NAVIGATION ==================== -->
+    <nav id="category-nav-wrapper" class="sticky top-0 z-30 bg-royal-bg/95 backdrop-blur-md border-b border-gold/25 shadow-[0_8px_24px_rgba(0,0,0,0.85)] transition-all">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+            <div id="category-pills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar scroll-smooth py-0.5">
+                <!-- Category Pills injected dynamically via JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MAIN MENU CONTENT (WIDE MAX-W-5XL) ==================== -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-7">
+        <!-- Active Filter / Search Status Banner -->
+        <div id="search-status" class="hidden mb-5 flex items-center justify-between bg-royal-surface border border-gold/40 px-4 py-3 rounded-2xl text-sm">
+            <span id="search-status-text" class="font-semibold text-gold-light"></span>
+            <button onclick="clearSearch()" class="text-xs font-bold underline text-white hover:text-gold transition">عرض الكل</button>
+        </div>
+
+        <!-- Menu Sections Container -->
+        <div id="menu-container" class="space-y-10">
+            <!-- Categories & Cards injected dynamically via JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 bg-royal-surface rounded-3xl border border-gold/30 shadow-lg mt-4">
+            <div class="text-5xl mb-3">🔍</div>
+            <h3 class="text-lg font-bold text-white mb-1">لم نجد صنفاً مطابقاً لبحثك</h3>
+            <p class="text-sm text-white/65 mb-5">جرب البحث بكلمة أخرى أو تصفح الأقسام من الشريط العلوي</p>
+            <button onclick="clearSearch()" class="px-6 py-2.5 bg-gold-gradient text-black text-sm font-bold rounded-xl shadow-md hover:brightness-110 transition">
+                إعادة عرض المنيو بالكامل
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-14 mb-6 text-center text-xs text-white/65 space-y-2.5">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-royal-surface border border-gold/35">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            <span class="font-semibold text-white">جميع الأسعار بالدينار العراقي (د.ع)</span>
+        </div>
+        <div class="pt-1">
+            <p class="font-bold text-gold-gradient text-lg">كافيه ذهب</p>
+            <p class="font-cinzel text-[11px] tracking-[0.28em] text-gold-light/85 uppercase">DAHAB CAFE</p>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING BOTTOM BASKET BAR ==================== -->
+    <div id="floating-basket-bar" class="fixed bottom-4 inset-x-0 z-40 px-4 sm:px-6 pointer-events-none hidden">
+        <div class="max-w-5xl mx-auto pointer-events-auto">
+            <button onclick="openCartModal()" 
+                    class="w-full bg-royal-surface/95 backdrop-blur-md hover:bg-black active:scale-[0.99] text-white rounded-2xl p-3.5 sm:px-6 shadow-[0_10px_30px_rgba(0,0,0,0.92)] border border-gold flex items-center justify-between transition-all animate-slide-up">
+                <div class="flex items-center gap-3">
+                    <div class="relative bg-gold-gradient text-black font-extrabold w-10 h-10 rounded-xl flex items-center justify-center text-base shadow">
+                        <span id="floating-count">0</span>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm sm:text-base font-bold text-white leading-tight">عرض سلة الطلبات</div>
+                        <div class="text-[11px] text-gold-light font-tajawal">اضغط لمراجعة طلبك وعرضه على الكابتن</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 bg-black px-3.5 py-2 rounded-xl border border-gold/45">
+                    <span id="floating-total" class="text-base sm:text-lg font-extrabold text-gold">0</span>
+                    <span class="text-xs font-semibold text-white">د.ع</span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+
+    <!-- ==================== ORDER / BASKET MODAL ==================== -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="closeCartModal()" class="absolute inset-0 bg-black/85 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Modal Sheet -->
+        <div class="absolute bottom-0 sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 w-full sm:max-w-lg bg-royal-bg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-gold/45 max-h-[90vh] flex flex-col animate-slide-up sm:animate-pop-in overflow-hidden">
+            
+            <!-- Modal Header -->
+            <div class="bg-royal-surface text-white px-5 py-4 flex items-center justify-between border-b border-gold/30 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xl">🛍️</span>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-gold-light leading-tight">سلة طلباتك • كافيه ذهب</h2>
+                        <p class="text-xs text-white/65 font-tajawal">راجع الأصناف قبل تأكيد الطلب</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearCart()" class="text-xs bg-white/5 hover:bg-white/15 border border-white/15 text-white px-2.5 py-1.5 rounded-lg font-semibold transition">
+                        إفراغ السلة
+                    </button>
+                    <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-gold hover:text-black flex items-center justify-center text-white font-bold transition">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+                <!-- Cart Items List -->
+                <div id="cart-items-list" class="space-y-2.5">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Table Number & Notes -->
+                <div class="bg-royal-surface p-4 rounded-2xl border border-gold/25 space-y-3">
+                    <div>
+                        <label for="table-number" class="block text-xs font-bold text-gold-light mb-1.5">
+                            رقم الطاولة <span class="text-gold font-bold">* (مطلوب)</span>
+                        </label>
+                        <input type="text" id="table-number" placeholder="مثال: 5 أو VIP 2 أو سفري" 
+                               class="w-full bg-black border border-gold/45 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white placeholder-white/35 focus:outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <label for="order-notes" class="block text-xs font-bold text-gold-light mb-1.5">
+                            ملاحظات إضافية <span class="text-white/50 font-normal">(اختياري)</span>
+                        </label>
+                        <textarea id="order-notes" rows="2" placeholder="مثلاً: بدون ثلج، سكر قليل، إضافة صوص..." 
+                                  class="w-full bg-black border border-gold/35 rounded-xl px-3.5 py-2 text-sm text-white placeholder-white/35 focus:outline-none focus:border-gold resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer / Total & Actions -->
+            <div class="bg-royal-surface p-4 sm:px-5 border-t border-gold/30 shrink-0 space-y-2.5">
+                <div class="flex items-center justify-between text-base">
+                    <span class="font-semibold text-white/80">المجموع الكلي:</span>
+                    <div class="text-xl font-extrabold text-gold">
+                        <span id="modal-total-price">0</span> <span class="text-sm font-semibold text-white">د.ع</span>
+                    </div>
+                </div>
+
+                <!-- Primary Action: send the order on WhatsApp (hidden until a number is set) -->
+                <a id="wa-send-link" href="#" target="_blank" rel="noopener" onclick="handleSendClick(event)"
+                   class="hidden w-full py-3.5 px-4 bg-gold-gradient hover:brightness-110 active:scale-[0.99] text-black font-extrabold text-sm sm:text-base rounded-xl shadow-[0_6px_20px_rgba(212,175,55,0.35)] flex items-center justify-center gap-2 transition">
+                    <span>💬</span>
+                    <span>إرسال الطلب عبر واتساب</span>
+                </a>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="copyOrderSummary()" 
+                            class="w-full py-2.5 px-3 bg-black hover:bg-white/10 active:scale-98 text-white border border-gold/40 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition">
+                        <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                        <span>نسخ الطلب</span>
+                    </button>
+                    <button onclick="showWaiterScreen()" 
+                            class="w-full py-2.5 px-3 bg-black hover:bg-white/10 active:scale-98 text-gold-light border border-gold/40 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition">
+                        <span>📋</span>
+                        <span>عرض الفاتورة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM TOAST NOTIFICATION ==================== -->
+    <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] hidden">
+        <div class="bg-royal-surface text-white px-5 py-3 rounded-2xl shadow-2xl border border-gold flex items-center gap-2.5 text-sm font-semibold animate-pop-in">
+            <span class="text-gold text-base">✓</span>
+            <span id="toast-message">تم بنجاح</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT DATA & LOGIC ==================== -->
+    <script>
+        // Complete Menu Dataset (All 16 Categories & Exact Prices)
+        let MENU_DATA = [
+            {
+                id: 'waffles',
+                title: 'الوافل',
+                icon: '🧇',
+                items: [
+                    { id: 'waf-1', name: 'وافل نوتيلا', price: 4000 },
+                    { id: 'waf-2', name: 'وافل لوتس', price: 4500 },
+                    { id: 'waf-3', name: 'وافل كندر', price: 4500 },
+                    { id: 'waf-4', name: 'وافل أوريو', price: 4500 },
+                    { id: 'waf-5', name: 'وافل فواكه', price: 5000 },
+                    { id: 'waf-6', name: 'وافل مكس', price: 6000 },
+                    { id: 'waf-7', name: 'وافل بستاشيو', price: 5000 }
+                ]
+            },
+            {
+                id: 'pancakes',
+                title: 'البان كيك',
+                icon: '🥞',
+                items: [
+                    { id: 'pan-1', name: 'بان كيك نوتيلا', price: 5000 },
+                    { id: 'pan-2', name: 'بركان بان كيك', price: 6000 },
+                    { id: 'pan-3', name: 'ميني بان كيك نوتيلا', price: 4000 },
+                    { id: 'pan-4', name: 'ميني بان كيك مكس', price: 5000 }
+                ]
+            },
+            {
+                id: 'milkshakes',
+                title: 'الميلك شيك',
+                icon: '🥤',
+                items: [
+                    { id: 'shk-1', name: 'ميلك شيك نوتيلا', price: 4000 },
+                    { id: 'shk-2', name: 'ميلك شيك كندر', price: 4500 },
+                    { id: 'shk-3', name: 'ميلك شيك أوريو', price: 4500 },
+                    { id: 'shk-4', name: 'ميلك شيك فراولة', price: 4000 },
+                    { id: 'shk-5', name: 'ميلك شيك لوتس', price: 4500 },
+                    { id: 'shk-6', name: 'ميلك شيك بستاشيو', price: 5000 }
+                ]
+            },
+            {
+                id: 'desserts',
+                title: 'الحلويات',
+                icon: '🍰',
+                items: [
+                    { id: 'des-1', name: 'براونيز كبير', price: 5000 },
+                    { id: 'des-2', name: 'سان سبستيان', price: 5000 },
+                    { id: 'des-3', name: 'تريليتشا', price: 3000 },
+                    { id: 'des-4', name: 'كوكيز', price: 2500 },
+                    { id: 'des-5', name: 'براوني آيس كريم', price: 6000 },
+                    { id: 'des-6', name: 'كوكيز آيس كريم', price: 3500 },
+                    { id: 'des-7', name: 'براوني صغير', price: 2000 },
+                    { id: 'des-8', name: 'كرواسون', price: 3000 }
+                ]
+            },
+            {
+                id: 'crepes',
+                title: 'الكريب',
+                icon: '🌯',
+                items: [
+                    { id: 'crp-1', name: 'نوتيلا كريب', price: 4000 },
+                    { id: 'crp-2', name: 'لوتس كريب', price: 4500 },
+                    { id: 'crp-3', name: 'كندر كريب', price: 4500 },
+                    { id: 'crp-4', name: 'أوريو كريب', price: 4500 },
+                    { id: 'crp-5', name: 'بستاشيو كريب', price: 5000 },
+                    { id: 'crp-6', name: 'سوشي كريب', price: 5000 },
+                    { id: 'crp-7', name: 'رول كريب', price: 5000 },
+                    { id: 'crp-8', name: 'فواكه كريب', price: 6000 }
+                ]
+            },
+            {
+                id: 'tigermix',
+                title: 'تايكر ميكس',
+                icon: '⚡',
+                items: [
+                    { id: 'tgr-1', name: 'تايكر فراولة', price: 3000 },
+                    { id: 'tgr-2', name: 'تايكر باشن فروت', price: 3000 },
+                    { id: 'tgr-3', name: 'تايكر بلو', price: 3000 },
+                    { id: 'tgr-4', name: 'تايكر مكسيكي', price: 3000 },
+                    { id: 'tgr-5', name: 'تايكر بلو بيري', price: 3000 }
+                ]
+            },
+            {
+                id: 'cocktails',
+                title: 'الكوكتيل',
+                icon: '🍹',
+                items: [
+                    { id: 'cok-1', name: 'كوكتيل فور سيزن', price: 4000 },
+                    { id: 'cok-2', name: 'كوكتيل هاواي', price: 4500 },
+                    { id: 'cok-3', name: 'كوكتيل الصيف', price: 4500 },
+                    { id: 'cok-4', name: 'كوكتيل ذهب', price: 5000 }
+                ]
+            },
+            {
+                id: 'mojito',
+                title: 'الموهيتو',
+                icon: '🌿',
+                items: [
+                    { id: 'moj-1', name: 'بلو سكاي', price: 3500 },
+                    { id: 'moj-2', name: 'موهيتو فراولة', price: 3500 },
+                    { id: 'moj-3', name: 'موهيتو ليمون ونعناع', price: 3500 },
+                    { id: 'moj-4', name: 'موهيتو بلو بيري', price: 4000 },
+                    { id: 'moj-5', name: 'موهيتو نسيم الصيف', price: 4500 },
+                    { id: 'moj-6', name: 'موهيتو أناناس', price: 4000 },
+                    { id: 'moj-7', name: 'موهيتو كرنادين', price: 4000 },
+                    { id: 'moj-8', name: 'موهيتو باشن فروت', price: 5000 }
+                ]
+            },
+            {
+                id: 'freshjuices',
+                title: 'العصير الطبيعي',
+                icon: '🍊',
+                items: [
+                    { id: 'juc-1', name: 'برتقال', price: 3000 },
+                    { id: 'juc-2', name: 'ليمون', price: 3000 },
+                    { id: 'juc-3', name: 'حمضيات', price: 3500 },
+                    { id: 'juc-4', name: 'فراولة', price: 3000 },
+                    { id: 'juc-5', name: 'بطيخ', price: 3000 },
+                    { id: 'juc-6', name: 'رمان', price: 4000 },
+                    { id: 'juc-7', name: 'مانجو', price: 4000 },
+                    { id: 'juc-8', name: 'أناناس', price: 4000 },
+                    { id: 'juc-9', name: 'موز وحليب', price: 3000 },
+                    { id: 'juc-10', name: 'موز وفراولة', price: 3500 },
+                    { id: 'juc-11', name: 'موز ونوتيلا', price: 3500 },
+                    { id: 'juc-12', name: 'ليمون ونعناع', price: 3500 },
+                    { id: 'juc-13', name: 'فراولة وأناناس', price: 4000 }
+                ]
+            },
+            {
+                id: 'smoothies',
+                title: 'السموذي',
+                icon: '🍓',
+                items: [
+                    { id: 'smo-1', name: 'سموذي بلو بيري', price: 4000 },
+                    { id: 'smo-2', name: 'سموذي فراولة', price: 4000 },
+                    { id: 'smo-3', name: 'سموذي مانجو', price: 4000 },
+                    { id: 'smo-4', name: 'سموذي باشن فروت', price: 4000 },
+                    { id: 'smo-6', name: 'سموذي كرز', price: 4000 }
+                ]
+            },
+            {
+                id: 'icedcoffee',
+                title: 'ايس كوفي',
+                icon: '🧊',
+                items: [
+                    { id: 'ice-1', name: 'آيس لاتيه', price: 3000 },
+                    { id: 'ice-2', name: 'آيس سبانش لاتيه', price: 4000 },
+                    { id: 'ice-3', name: 'آيس أمريكانو', price: 3000 },
+                    { id: 'ice-4', name: 'آيس كراميل لاتيه', price: 4500 },
+                    { id: 'ice-5', name: 'آيس بستاشيو لاتيه', price: 5000 },
+                    { id: 'ice-6', name: 'آيس موكا لاتيه', price: 4500 },
+                    { id: 'ice-7', name: 'آيس سنيكر', price: 5000 },
+                    { id: 'ice-8', name: 'آيس تي خوخ', price: 4000 },
+                    { id: 'ice-9', name: 'آيس تي باشن فروت', price: 4000 },
+                    { id: 'ice-10', name: 'آيس تي فراولة', price: 4000 }
+                ]
+            },
+            {
+                id: 'specialtycoffee',
+                title: 'القهوة المختصة',
+                icon: '⚗️',
+                items: [
+                    { id: 'spc-1', name: 'V60 ساخن', price: 5000 },
+                    { id: 'spc-2', name: 'V60 بارد', price: 5000 }
+                ]
+            },
+            {
+                id: 'tea',
+                title: 'الشاي',
+                icon: '🫖',
+                items: [
+                    { id: 'tea-1', name: 'جاي عراقي', price: 1000 },
+                    { id: 'tea-2', name: 'جاي ليمون', price: 2000 },
+                    { id: 'tea-3', name: 'جاي كرك', price: 2000 },
+                    { id: 'tea-4', name: 'جاي نعناع', price: 2000 }
+                ]
+            },
+            {
+                id: 'hotdrinks',
+                title: 'المشروبات الساخنة',
+                icon: '☕',
+                items: [
+                    { id: 'hot-1', name: 'إسبريسو سنكل', price: 2000 },
+                    { id: 'hot-2', name: 'إسبريسو دبل', price: 4000 },
+                    { id: 'hot-3', name: 'لاتيه', price: 3000 },
+                    { id: 'hot-4', name: 'سبانش لاتيه', price: 4000 },
+                    { id: 'hot-5', name: 'بستاشيو لاتيه', price: 5000 },
+                    { id: 'hot-6', name: 'موكا لاتيه', price: 4500 },
+                    { id: 'hot-7', name: 'أمريكانو', price: 3000 },
+                    { id: 'hot-8', name: 'كابتشينو', price: 3000 },
+                    { id: 'hot-9', name: 'كراميل لاتيه', price: 4500 },
+                    { id: 'hot-10', name: 'قهوة تركية', price: 2500 },
+                    { id: 'hot-11', name: 'قهوة فرنسية', price: 2500 },
+                    { id: 'hot-12', name: 'هوت جوكليت', price: 3500 },
+                    { id: 'hot-13', name: 'دفء الشتاء', price: 4500 }
+                ]
+            },
+            {
+                id: 'frappe',
+                title: 'الفرابيه',
+                icon: '🥤',
+                items: [
+                    { id: 'frp-1', name: 'كوفي فرابيه', price: 4500 },
+                    { id: 'frp-2', name: 'موكا فرابيه', price: 4500 },
+                    { id: 'frp-3', name: 'كراميل فرابيه', price: 4500 }
+                ]
+            },
+            {
+                id: 'hookah',
+                title: 'الأراكيل',
+                icon: '💨',
+                items: [
+                    { id: 'hok-1', name: 'نعناع', price: 5000 },
+                    { id: 'hok-2', name: 'علك ونعناع', price: 5000 },
+                    { id: 'hok-3', name: 'ليمون ونعناع', price: 5000 },
+                    { id: 'hok-4', name: 'إنكليزي', price: 5000 },
+                    { id: 'hok-5', name: 'تفاحتين', price: 5000 },
+                    { id: 'hok-6', name: 'حمضيات', price: 5000 },
+                    { id: 'hok-7', name: 'معجنات', price: 5000 },
+                    { id: 'hok-8', name: 'باونتي', price: 5000 },
+                    { id: 'hok-9', name: 'انجوي', price: 5000 },
+                    { id: 'hok-10', name: 'عنب', price: 5000 },
+                    { id: 'hok-11', name: 'فواكه', price: 5000 },
+                    { id: 'hok-12', name: 'رقي وبطيخ مكس', price: 5000 },
+                    { id: 'hok-13', name: 'ذهب', price: 5000 },
+                    { id: 'hok-14', name: 'تبديل فنجان', price: 3000 },
+                    { id: 'hok-15', name: 'قمجي صحي', price: 1000 },
+                    { id: 'hok-16', name: 'أركيلة طبيعي', price: 15000 },
+                    { 
+                        id: 'hok-17', 
+                        name: 'أركيلة فريش', 
+                        price: 12000,
+                        subtitle: 'اناناس / بطيخ / رمان / سندي'
+                    }
+                ]
+            }
+        ];
+
+        // ترتيب الأقسام: المشروبات الساخنة ثم الباردة ثم الحلويات ثم الأراكيل
+        const ORDER_IDS = ['hotdrinks','frappe','icedcoffee','specialtycoffee','tea','freshjuices','smoothies','tigermix','cocktails','mojito','milkshakes','desserts','crepes','waffles','pancakes','hookah'];
+        MENU_DATA.sort((a, b) => ORDER_IDS.indexOf(a.id) - ORDER_IDS.indexOf(b.id));
+
+        // ===== تحديث الأسعار والصور من Google Sheets =====
+        // الصق هنا رابط الجدول المنشور بصيغة CSV. اتركه فارغًا لاستعمال القائمة المكتوبة داخل الصفحة.
+        const SHEET_CSV_URL = '';
+        // قاعدة البيانات (Supabase) - تُملأ بعد الإعداد
+        const SUPABASE_URL = 'https://wxfzltrrxussfthxkbbl.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_pzUXVzEKpnBp8mGtBPjOBw_Udm-4fKB';
+        const MENU_CACHE_KEY = 'dahab_menu_v1';
+        const CAT_ICONS = {};
+        MENU_DATA.forEach(c => { CAT_ICONS[c.title] = c.icon; });
+
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+
+        // الصورة: رابط https مباشر، أو اسم ملف داخل مجلد images
+        function safePhoto(p) {
+            p = String(p || '').trim();
+            if (!p) return '';
+            if (/^https:\/\/[^\s"'<>]+$/i.test(p)) return p;
+            if (/^[\w\-. ]+\.(jpe?g|png|webp|gif|avif)$/i.test(p)) return 'images/' + encodeURIComponent(p);
+            return '';
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let row = [], cell = '', inQ = false;
+            text = String(text).replace(/^﻿/, '');
+            for (let i = 0; i < text.length; i++) {
+                const c = text[i];
+                if (inQ) {
+                    if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else { inQ = false; } }
+                    else { cell += c; }
+                } else if (c === '"') { inQ = true; }
+                else if (c === ',') { row.push(cell); cell = ''; }
+                else if (c === '\n' || c === '\r') {
+                    if (c === '\r' && text[i + 1] === '\n') i++;
+                    row.push(cell); cell = '';
+                    if (row.some(x => x.trim() !== '')) rows.push(row);
+                    row = [];
+                } else { cell += c; }
+            }
+            row.push(cell);
+            if (row.some(x => x.trim() !== '')) rows.push(row);
+            return rows;
+        }
+
+        function parsePrice(v) {
+            const s = String(v || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.]/g, '');
+            const n = parseFloat(s);
+            return isFinite(n) && n >= 0 && s !== '' ? Math.round(n) : null;
+        }
+
+        // الأعمدة بالترتيب: القسم، الصنف، السعر، ملاحظة، الصورة، متوفر
+        function buildMenuFromRows(rows) {
+            const cats = [], byTitle = {};
+            rows.slice(1).forEach(r => {
+                const title = (r[0] || '').trim(), name = (r[1] || '').trim(), price = parsePrice(r[2]);
+                if (!title || !name || price === null) return;
+                const avail = (r[5] || '').trim().toLowerCase();
+                if (['لا', 'كلا', 'no', 'n', '0', 'false', 'x', 'مخفي', 'نفذ', 'نافذ'].includes(avail)) return;
+                let cat = byTitle[title];
+                if (!cat) {
+                    cat = { id: 'c' + cats.length, title: esc(title), icon: CAT_ICONS[title] || '✦', items: [] };
+                    byTitle[title] = cat; cats.push(cat);
+                }
+                const item = { id: cat.id + '-i' + cat.items.length, name: esc(name), price: price };
+                const note = (r[3] || '').trim();
+                if (note) item.subtitle = esc(note);
+                const photo = safePhoto(r[4]);
+                if (photo) item.photo = photo;
+                cat.items.push(item);
+            });
+            return cats;
+        }
+
+        function applyMenu(data) {
+            if (!Array.isArray(data) || !data.length) return;
+            MENU_DATA = data;
+            if (!MENU_DATA.some(c => c.id === activeCategoryId)) activeCategoryId = MENU_DATA[0].id;
+            Object.keys(cart).forEach(id => { if (!getItemById(id)) delete cart[id]; });
+        }
+
+        function buildMenuFromDb(rows) {
+            const cats = [], byTitle = {};
+            rows.forEach(r => {
+                if (!r || !r.available) return;
+                const title = String(r.category || '').trim(), name = String(r.name || '').trim(), price = parsePrice(r.price);
+                if (!title || !name || price === null) return;
+                let cat = byTitle[title];
+                if (!cat) {
+                    cat = { id: 'c' + cats.length, title: esc(title), icon: CAT_ICONS[title] || '✦', items: [] };
+                    byTitle[title] = cat; cats.push(cat);
+                }
+                const item = { id: cat.id + '-i' + cat.items.length, name: esc(name), price: price };
+                if (r.note) item.subtitle = esc(r.note);
+                const photo = safePhoto(r.photo);
+                if (photo) item.photo = photo;
+                cat.items.push(item);
+            });
+            return cats;
+        }
+
+        function useCachedMenu() {
+            if (!SHEET_CSV_URL && !SUPABASE_URL) return;
+            try {
+                const raw = localStorage.getItem(MENU_CACHE_KEY);
+                if (raw) applyMenu(JSON.parse(raw));
+            } catch (e) {}
+        }
+
+        async function loadMenuFromSheet() {
+            if (!SHEET_CSV_URL && !SUPABASE_URL) return;
+            try {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 9000);
+                let data;
+                if (SUPABASE_URL) {
+                    const res = await fetch(SUPABASE_URL + '/rest/v1/menu_items?select=*&order=category_sort.asc,sort.asc,id.asc', { signal: ctrl.signal, cache: 'no-store', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY } });
+                    clearTimeout(timer);
+                    if (!res.ok) throw new Error('http ' + res.status);
+                    data = buildMenuFromDb(await res.json());
+                } else {
+                    const sep = SHEET_CSV_URL.includes('?') ? '&' : '?';
+                    const res = await fetch(SHEET_CSV_URL + sep + '_=' + Date.now(), { signal: ctrl.signal, cache: 'no-store' });
+                    clearTimeout(timer);
+                    if (!res.ok) throw new Error('http ' + res.status);
+                    data = buildMenuFromRows(parseCSV(await res.text()));
+                }
+                if (!data.length) throw new Error('empty');
+                applyMenu(data);
+                try { localStorage.setItem(MENU_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+                renderCategoryPills();
+                renderMenu();
+                updateFloatingBar();
+            } catch (e) {
+                console.warn('menu sheet not loaded, using built-in list', e);
+            }
+        }
+
+        // Application State
+        let cart = {}; // { itemId: quantity }
+        let activeCategoryId = MENU_DATA[0].id;
+        let searchQuery = '';
+
+
+        // رقم واتساب الكافيه بالصيغة الدولية بدون علامة + (مثال: 9647701234567).
+        // اتركه فارغًا لإخفاء زر الإرسال عبر واتساب.
+        const CAFE_WHATSAPP = '9647729246621';
+
+        // رقم الطاولة من الرابط: ...#table-5
+        function initTableFromUrl() {
+            const m = (location.hash || '').match(/table-([A-Za-z0-9-]+)/);
+            const input = document.getElementById('table-number');
+            if (m && input) input.value = m[1];
+        }
+
+        function updateSendLink() {
+            const link = document.getElementById('wa-send-link');
+            if (!link) return;
+            if (!CAFE_WHATSAPP || Object.keys(cart).length === 0) {
+                link.classList.add('hidden');
+                return;
+            }
+            link.classList.remove('hidden');
+            link.href = 'https://wa.me/' + CAFE_WHATSAPP + '?text=' + encodeURIComponent(buildOrderSummaryText());
+        }
+
+        function handleSendClick(e) {
+            const tableInput = document.getElementById('table-number');
+            if (!tableInput.value.trim()) {
+                e.preventDefault();
+                tableInput.focus();
+                tableInput.classList.add('border-red-500');
+                showToast('يرجى إدخال رقم الطاولة أولاً');
+                return;
+            }
+            tableInput.classList.remove('border-red-500');
+            updateSendLink();
+        }
+
+        // Format Price with Commas (e.g., 4,500)
+        function formatPrice(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        // Normalize Arabic text for smart search
+        function normalizeArabic(text) {
+            return text
+                .toLowerCase()
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/گ/g, 'ك')
+                .replace(/[\u064B-\u065F]/g, '')
+                .trim();
+        }
+
+        // Render Category Navigation Pills
+        function renderCategoryPills() {
+            const container = document.getElementById('category-pills');
+            container.innerHTML = MENU_DATA.map(cat => {
+                const isActive = cat.id === activeCategoryId;
+                return `
+                    <button id="pill-${cat.id}"
+                            onclick="scrollToCategory('${cat.id}')"
+                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 border ${
+                                isActive 
+                                ? 'bg-gold-gradient text-black border-gold shadow-[0_0_16px_rgba(212,175,55,0.4)] scale-[1.02]' 
+                                : 'bg-royal-surface text-white border-gold/30 hover:border-gold/75 hover:text-gold-light'
+                            }">
+                        <span>${cat.icon}</span>
+                        <span>${cat.title}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Render Menu Sections & Item Cards
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            const emptyState = document.getElementById('empty-state');
+            const searchStatus = document.getElementById('search-status');
+            const searchStatusText = document.getElementById('search-status-text');
+
+            const normalizedQuery = normalizeArabic(searchQuery);
+            let totalMatchedItems = 0;
+            let html = '';
+
+            MENU_DATA.forEach(category => {
+                const catMatches = normalizeArabic(category.title).includes(normalizedQuery);
+                const filteredItems = category.items.filter(item => {
+                    if (!normalizedQuery) return true;
+                    const nameMatch = normalizeArabic(item.name).includes(normalizedQuery);
+                    const subMatch = item.subtitle ? normalizeArabic(item.subtitle).includes(normalizedQuery) : false;
+                    return catMatches || nameMatch || subMatch;
+                });
+
+                if (filteredItems.length === 0) return;
+                totalMatchedItems += filteredItems.length;
+
+                html += `
+                    <section id="section-${category.id}" data-category-id="${category.id}" class="menu-section scroll-mt-20">
+                        <!-- Luxury Black & Gold Section Header -->
+                        <div class="bg-royal-surface text-white rounded-2xl px-5 py-4 mb-4 shadow-md border border-gold/35 border-r-4 border-r-gold flex items-center justify-between">
+                            <div class="flex items-center gap-3.5">
+                                <span class="text-xl bg-black border border-gold/35 w-11 h-11 rounded-xl flex items-center justify-center shadow-inner">${category.icon}</span>
+                                <div>
+                                    <h2 class="text-lg sm:text-xl font-bold text-gold-light tracking-wide">${category.title}</h2>
+                                </div>
+                            </div>
+                            <span class="text-xs font-semibold bg-black text-white/85 px-3.5 py-1.5 rounded-lg border border-gold/25">
+                                ${filteredItems.length} صنف
+                            </span>
+                        </div>
+
+                        <!-- Spacious Responsive Items Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+                            ${filteredItems.map(item => renderItemCard(item)).join('')}
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            // Update Search Status & Empty State Visibility
+            if (normalizedQuery) {
+                searchStatus.classList.remove('hidden');
+                searchStatusText.textContent = `نتائج البحث عن "${searchQuery}" (${totalMatchedItems} صنف)`;
+            } else {
+                searchStatus.classList.add('hidden');
+            }
+
+            if (totalMatchedItems === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // Render Single Menu Item Card
+        function renderItemCard(item) {
+            const qty = cart[item.id] || 0;
+            return `
+                <div class="bg-royal-card rounded-2xl p-4 sm:p-5 border ${qty > 0 ? 'border-gold shadow-[0_0_20px_rgba(212,175,55,0.18)]' : 'border-white/10 hover:border-gold/55'} transition-all flex items-center justify-between gap-4">
+                    ${item.photo ? `<img src="${item.photo}" alt="" loading="lazy" onerror="this.remove()" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-gold/30 shrink-0 bg-black">` : ''}
+                    <!-- Item Name & Price -->
+                    <div class="flex-1 min-w-0">
+                        <h3 class="text-base sm:text-[17px] font-bold text-white leading-snug">
+                            ${item.name}
+                        </h3>
+                        ${item.subtitle ? `
+                            <p class="text-[11px] sm:text-xs font-medium text-gold-light bg-gold/10 border border-gold/25 inline-block px-2.5 py-0.5 rounded-md mt-1.5">
+                                ${item.subtitle}
+                            </p>
+                        ` : ''}
+                        <div class="mt-2 flex items-baseline gap-1.5">
+                            <span class="text-base sm:text-lg font-extrabold text-gold">${formatPrice(item.price)}</span>
+                            <span class="text-xs font-medium text-white/75">د.ع</span>
+                        </div>
+                    </div>
+
+                    <!-- Add / Quantity Controls -->
+                    <div class="shrink-0">
+                        ${qty === 0 ? `
+                            <button onclick="updateQuantity('${item.id}', 1)" 
+                                    class="h-10 px-4 rounded-xl bg-black hover:bg-gold hover:text-black text-white border border-gold/65 font-bold text-xs flex items-center gap-1.5 transition-all active:scale-95 group">
+                                <span class="text-base leading-none text-gold group-hover:text-black">+</span>
+                                <span>إضافة</span>
+                            </button>
+                        ` : `
+                            <div class="flex items-center gap-2 bg-black border border-gold rounded-xl p-1 shadow-sm">
+                                <button onclick="updateQuantity('${item.id}', 1)" 
+                                        class="w-8 h-8 rounded-lg bg-gold-gradient text-black flex items-center justify-center font-extrabold text-base active:scale-90 transition">
+                                    +
+                                </button>
+                                <span class="w-5 text-center font-extrabold text-sm text-white">${qty}</span>
+                                <button onclick="updateQuantity('${item.id}', -1)" 
+                                        class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-extrabold text-base active:scale-90 transition">
+                                    -
+                                </button>
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Scroll Smoothly to Selected Category
+        function scrollToCategory(categoryId) {
+            if (searchQuery) {
+                clearSearch();
+            }
+            activeCategoryId = categoryId;
+            renderCategoryPills();
+            
+            const section = document.getElementById(`section-${categoryId}`);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            centerActivePill(categoryId);
+        }
+
+        // Keep Active Category Pill Centered in Horizontal Bar
+        function centerActivePill(categoryId) {
+            const pill = document.getElementById(`pill-${categoryId}`);
+            const container = document.getElementById('category-pills');
+            if (pill && container) {
+                const scrollLeft = pill.offsetLeft - (container.offsetWidth / 2) + (pill.offsetWidth / 2);
+                container.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+            }
+        }
+
+        // Highlight Category Pill Automatically on Page Scroll
+        function setupScrollSpy() {
+            window.addEventListener('scroll', () => {
+                if (searchQuery) return;
+                const sections = document.querySelectorAll('.menu-section');
+                let currentId = activeCategoryId;
+                
+                sections.forEach(section => {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= 135) {
+                        currentId = section.getAttribute('data-category-id');
+                    }
+                });
+
+                if (currentId !== activeCategoryId) {
+                    activeCategoryId = currentId;
+                    renderCategoryPills();
+                    centerActivePill(currentId);
+                }
+            }, { passive: true });
+        }
+
+        // Handle Search Input
+        function handleSearch(val) {
+            searchQuery = val;
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (val.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderMenu();
+        }
+
+        // Clear Search Input
+        function clearSearch() {
+            searchQuery = '';
+            const input = document.getElementById('search-input');
+            input.value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderMenu();
+        }
+
+        // Update Cart Item Quantity
+        function updateQuantity(itemId, delta) {
+            const currentQty = cart[itemId] || 0;
+            const newQty = currentQty + delta;
+            
+            if (newQty <= 0) {
+                delete cart[itemId];
+            } else {
+                cart[itemId] = newQty;
+            }
+            
+            renderMenu();
+            updateFloatingBar();
+            
+            if (!document.getElementById('cart-modal').classList.contains('hidden')) {
+                renderCartModal();
+            }
+        }
+
+        // Find Item Object by ID
+        function getItemById(itemId) {
+            for (const cat of MENU_DATA) {
+                const found = cat.items.find(i => i.id === itemId);
+                if (found) return { ...found, categoryTitle: cat.title };
+            }
+            return null;
+        }
+
+        // Update Floating Bottom Basket Bar
+        function updateFloatingBar() {
+            const bar = document.getElementById('floating-basket-bar');
+            const countEl = document.getElementById('floating-count');
+            const totalEl = document.getElementById('floating-total');
+
+            let totalQty = 0;
+            let totalPrice = 0;
+
+            Object.entries(cart).forEach(([id, qty]) => {
+                const item = getItemById(id);
+                if (item) {
+                    totalQty += qty;
+                    totalPrice += item.price * qty;
+                }
+            });
+
+            if (totalQty > 0) {
+                bar.classList.remove('hidden');
+                countEl.textContent = totalQty;
+                totalEl.textContent = formatPrice(totalPrice);
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        // Open Cart Modal
+        function openCartModal() {
+            renderCartModal();
+            document.getElementById('cart-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Cart Modal
+        function closeCartModal() {
+            document.getElementById('cart-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Render Cart Modal Contents
+        function renderCartModal() {
+            const listContainer = document.getElementById('cart-items-list');
+            const totalEl = document.getElementById('modal-total-price');
+            const entries = Object.entries(cart);
+
+            if (entries.length === 0) {
+                closeCartModal();
+                return;
+            }
+
+            let totalPrice = 0;
+            listContainer.innerHTML = entries.map(([id, qty]) => {
+                const item = getItemById(id);
+                if (!item) return '';
+                const subtotal = item.price * qty;
+                totalPrice += subtotal;
+
+                return `
+                    <div class="bg-royal-surface p-3.5 rounded-2xl border border-gold/25 flex items-center justify-between gap-3">
+                        <div class="flex-1 min-w-0">
+                            <span class="text-[11px] font-medium text-white/55">${item.categoryTitle}</span>
+                            <h4 class="text-sm sm:text-base font-bold text-white truncate">${item.name}</h4>
+                            <div class="text-xs font-semibold text-gold-light mt-0.5">
+                                ${formatPrice(item.price)} × ${qty} = <span class="font-extrabold text-gold">${formatPrice(subtotal)} د.ع</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 bg-black rounded-xl p-1 border border-gold/40">
+                            <button onclick="updateQuantity('${id}', 1)" class="w-7 h-7 rounded-lg bg-gold-gradient text-black font-extrabold flex items-center justify-center">+</button>
+                            <span class="w-5 text-center font-bold text-sm text-white">${qty}</span>
+                            <button onclick="updateQuantity('${id}', -1)" class="w-7 h-7 rounded-lg bg-white/10 text-white font-extrabold flex items-center justify-center">-</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = formatPrice(totalPrice);
+            updateSendLink();
+        }
+
+        // Clear Entire Cart
+        function clearCart() {
+            cart = {};
+            renderMenu();
+            updateFloatingBar();
+            closeCartModal();
+            showToast('تم إفراغ سلة الطلبات');
+        }
+
+        // Build Formatted Text Summary of Order
+        function buildOrderSummaryText() {
+            const tableNum = document.getElementById('table-number').value.trim();
+            const notes = document.getElementById('order-notes').value.trim();
+            let total = 0;
+            let lines = ['✨ *طلب جديد - كافيه ذهب (DAHAB CAFE)* ✨', '━━━━━━━━━━━━━━━'];
+            
+            if (tableNum) {
+                lines.push(`📍 *الطاولة:* ${tableNum}`);
+            }
+
+            Object.entries(cart).forEach(([id, qty]) => {
+                const item = getItemById(id);
+                if (item) {
+                    const sub = item.price * qty;
+                    total += sub;
+                    lines.push(`• ${item.name} (×${qty}) — ${formatPrice(sub)} د.ع`);
+                }
+            });
+
+            lines.push('━━━━━━━━━━━━━━━');
+            lines.push(`💰 *المجموع الكلي:* ${formatPrice(total)} د.ع`);
+            
+            if (notes) {
+                lines.push(`📝 *ملاحظات:* ${notes}`);
+            }
+
+            return lines.join('\n');
+        }
+
+        // Copy Order Summary to Clipboard
+        function copyOrderSummary() {
+            const text = buildOrderSummaryText();
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ تفاصيل الطلب! يمكنك لصقه وإرساله الآن');
+            } catch (err) {
+                showToast('تعذر النسخ تلقائياً');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Show Clean Waiter Review View inside Modal
+        function showWaiterScreen() {
+            const tableNum = document.getElementById('table-number').value.trim();
+            const notes = document.getElementById('order-notes').value.trim();
+            const listContainer = document.getElementById('cart-items-list');
+            
+            let total = 0;
+            const itemsHtml = Object.entries(cart).map(([id, qty]) => {
+                const item = getItemById(id);
+                if (!item) return '';
+                const sub = item.price * qty;
+                total += sub;
+                return `
+                    <div class="flex justify-between items-center py-2.5 border-b border-dashed border-gold/25 text-sm">
+                        <span class="font-bold text-white">${qty} × ${item.name}</span>
+                        <span class="font-bold text-gold">${formatPrice(sub)} د.ع</span>
+                    </div>
+                `;
+            }).join('');
+
+            listContainer.innerHTML = `
+                <div class="bg-black p-5 rounded-2xl border-2 border-gold shadow-lg text-right space-y-3">
+                    <div class="text-center border-b border-gold/30 pb-3">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-gold/15 text-gold-light border border-gold/40 text-xs font-bold mb-1">✦ كافيه ذهب • DAHAB CAFE ✦</span>
+                        <h3 class="text-lg font-bold text-white">${tableNum ? `طاولة رقم: ${tableNum}` : 'فاتورة طلب طاولة'}</h3>
+                    </div>
+                    <div>${itemsHtml}</div>
+                    ${notes ? `<div class="bg-royal-surface border border-gold/25 p-2.5 rounded-xl text-xs font-semibold text-gold-light">ملاحظات: ${notes}</div>` : ''}
+                    <div class="pt-2 flex justify-between items-center text-base font-extrabold">
+                        <span class="text-white">الإجمالي المطلوب:</span>
+                        <span class="text-gold text-lg">${formatPrice(total)} د.ع</span>
+                    </div>
+                    <p class="text-[11px] text-center text-white/60 pt-1">يرجى إظهار هذه الشاشة لكابتن الصالة في كافيه ذهب لتأكيد الطلب</p>
+                </div>
+            `;
+            showToast('الفاتورة جاهزة للعرض على الكابتن');
+        }
+
+        // Custom Toast Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = msg;
+            toast.classList.remove('hidden');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Initialize Application on Load
+        (() => {
+            initTableFromUrl();
+            ['table-number', 'order-notes'].forEach(id => document.getElementById(id).addEventListener('input', updateSendLink));
+            window.addEventListener('hashchange', initTableFromUrl);
+            useCachedMenu();
+            renderCategoryPills();
+            renderMenu();
+            setupScrollSpy();
+            loadMenuFromSheet();
+        })();
+    </script>
+</div>
+<script>try { document.body.className = 'bg-royal-dots text-white min-h-screen pb-28 selection:bg-gold selection:text-black'; } catch (e) {}</script>
